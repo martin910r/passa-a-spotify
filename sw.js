@@ -1,4 +1,4 @@
-const CACHE = 'passa-a-spotify-v1';
+const CACHE = 'passa-a-spotify-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

@@ -112,7 +112,12 @@ async function convert(appleUrl){
     if(r.status===404){ msg('Brano non riconosciuto. Controlla il link.', true); return; }
     if(!r.ok){ msg('Errore del servizio ('+r.status+'). Riprova più tardi.', true); return; }
     data = await r.json();
-  } catch(e){ msg('Connessione non riuscita. Sei online?', true); return; }
+  } catch(e){
+    // Senza chiave song.link risponde 401 senza intestazioni CORS: il browser lo vede come errore di rete
+    if(!key){ msg('Serve la chiave di song.link: aggiungila in Impostazioni, in fondo.', true); $('settings').open=true; }
+    else msg('Connessione non riuscita, oppure la chiave non è valida. Riprova.', true);
+    return;
+  }
 
   const sp = data.linksByPlatform && data.linksByPlatform.spotify;
   const ent = (data.entitiesByUniqueId||{})[ (sp && sp.entityUniqueId) || data.entityUniqueId ] || {};
